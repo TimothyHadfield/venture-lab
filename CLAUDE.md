@@ -51,7 +51,7 @@ the manual trigger is required. The workflow rewrites `?v=DEV` to the commit sha
   Hiding the info panel at phone width is Tim's call; don't change it.
 
 ## Traps
-- Only two vendor edits, both marked `LAB PATCH` (`rendering.js`, `layout.js`),
+- Only three vendor edits, all marked `LAB PATCH` (`rendering.js`, two in `layout.js`),
   plus the deliberately absent `#idle-overlay`. Hook new behaviour from `lab.js`
   (`CONFIG.cardSortComparator`, wrapping `renderGame`, the `rendered` event)
   instead of editing `vendor/`. Re-vendoring means re-applying the patches.

@@ -94,6 +94,22 @@ Live at <https://timothyhadfield.github.io/venture-lab/>.
   bar, 0 overlap at 393x659/320x568/659x393, live too) and game-pwa 1.4.0
   (pwa-check 18/18). All lab/stats/builder/New-game `<select>`s drawn by the page
   (`appearance:none` + gold arrow, CSS after `.play-sheet select option`).
+- **Fit pass 2026-11-28 (lab.js `_labPileFit`, third `LAB PATCH` in layout.js,
+  `test/fit-ui.mjs` in `--slow`):** Tim's site-wide ask "make sure the user can
+  actually see the full screen and everything". Long expeditions were 1-3 px
+  slivers (crowded six-colour round at 393x659: 45 of 52 under-cards had their
+  number covered, 34-38 at the other sizes). Now every pile card shows its
+  corner number (strip = corner reveal + cardH/φ⁸, about 9.5 px on a phone),
+  pile cards lost only their up/down jitter (sideways + tilt kept), and the
+  play rows grow with the longest pile, so the board shrinks only once a pile
+  is past ~5 cards (crowded 393x659: card 59 → 48 px; early rounds unchanged).
+  Also fixed: the layout cache ignored the colour count. Measured in WebKit at
+  393x659, 320x568, 659x393, 1280x800, 1440x900: 0 covered, no overflow, no
+  console errors; `run-all --slow` all green. NOT verified: real iPhone.
+  Left as found: sideways phone (659x393) is height-bound, cards 27-34 px
+  (corner numbers ~4 px) — a side-by-side layout would be Tim's call; in Lab
+  view the opponent's potential label under a long pile sits on the discard row
+  (was so before); laptop wood margins (board height-bound, noted 10-28).
 
 ---
 

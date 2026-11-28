@@ -66,6 +66,52 @@ function extendedUndo(){ undoLastPlay(); }
 // Aliased so dismissing a spread pile doesn't throw.
 function renderBoard(){ renderGame(); }
 
+/* ---------------------------------------------- readable piles (fit pass)
+   The stock pile squeezes a 12-card expedition into a fixed band, so a late
+   round showed 1-3 px slivers and you could not tell a 7 from an 8 without
+   opening the pile. Every pile now leaves at least LAB_PILE_STRIP of each card
+   showing: the corner number (cornerRevealOffset, the same floor a spread pile
+   uses) plus room for the stack's ±3 px jitter. Short piles keep the stock
+   spacing. The play rows grow with the longest pile on the table (layout.js
+   LAB PATCH reads LAB.playContentR), so the board shrinks a little only once a
+   pile is long, and grows back on a new deal.
+*/
+const LAB_PILE_STRIP = cardH => cornerRevealOffset(cardH) + cardH / Math.pow(UI_MATH.PHI, 8);
+(function _labPileFit(){
+  // A card in an expedition keeps its sideways and tilt jitter (the hand-laid
+  // look) but not the up/down one: ±3 px up/down between neighbours ate up to
+  // 6 px of a 9 px strip and hid the number.
+  const jitter = fourCornerRenderer.computeJitter;
+  fourCornerRenderer.computeJitter = function(cardId, index){
+    const j = jitter.call(this, cardId, index);
+    if (typeof gameState === 'undefined' || !gameState || !gameState.playPiles) return j;
+    const color = String(cardId).split('_')[0];
+    for (const slot of ['player1', 'player2']){
+      const pile = getCards(gameState, 'playPiles', slot, color);
+      if (pile[index] && pile[index].id === cardId) return Object.assign({}, j, { offsetY: 0 });
+    }
+    return j;
+  };
+  const stock = UI_MATH.stackOffset;
+  UI_MATH.stackOffset = function(count, cardH){
+    const s = stock(count, cardH);
+    return count >= 2 ? Math.max(s, LAB_PILE_STRIP(cardH)) : s;
+  };
+  LAB.playContentR = function(stockR){
+    let longest = 0;
+    if (typeof gameState !== 'undefined' && gameState && gameState.playPiles){
+      for (const slot of ['player1', 'player2']){
+        const piles = gameState.playPiles[slot] || {};
+        for (const c of CONFIG.colors) longest = Math.max(longest, getCards(piles, c).length);
+      }
+    }
+    if (longest < 2) return stockR;
+    const h = 100;   // ratios: any cardH gives the same answer
+    const need = 1 + (longest - 1) * UI_MATH.stackOffset(longest, h) / h;
+    return Math.max(stockR, Math.round(need * 1000) / 1000);
+  };
+})();
+
 /* Card transforms, normalised. The renderer's homography comes out scaled by
    thousands (its w term is ~4000). Chrome divides that out, but a WebKit that
    flattens 3D transforms keeps the raw numbers, so every hand card and the draw

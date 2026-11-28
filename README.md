@@ -668,7 +668,7 @@ multiplayer, auth, stats and the AI worker — none of which is vendored. The
 player actions (`selectCard` / `playToExpedition` / `discardTo` / `drawFrom*`)
 are lifted from the game's own `gamelogic.js` so interaction behaves identically.
 
-### The two vendor edits
+### The three vendor edits
 
 All marked `LAB PATCH`, all no-ops when `LAB` is undefined:
 
@@ -676,8 +676,12 @@ All marked `LAB PATCH`, all no-ops when `LAB` is undefined:
 - `layout.js` — subtract the lab bar's height and both side panels' widths (the
   deck columns right, the info panel left) from the viewport the board solves
   against
+- `layout.js` (fit pass 2026-11-28) — the play rows' height comes from
+  `LAB.playContentR` (grows with the longest pile, see `_labPileFit` in lab.js,
+  which also floors `UI_MATH.stackOffset` so every pile card's corner number
+  shows), and the colour count + that height join the layout cache key
 
-Re-vendoring from the live site means re-applying these two.
+Re-vendoring from the live site means re-applying these three.
 
 One thing is deliberately **absent** rather than patched: the game's idle
 reminder — the "Your turn / tap anywhere" scrim after 30 seconds. `rendering.js`

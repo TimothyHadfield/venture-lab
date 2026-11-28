@@ -42,18 +42,26 @@ function computeLayout() {
   const vw = window.innerWidth - ((typeof LAB !== 'undefined' && LAB.rightInset) || 0)
                                - ((typeof LAB !== 'undefined' && LAB.leftInset)  || 0);
 
-  // Skip if nothing that affects the solve changed
-  if (computeLayout._vh === vh && computeLayout._vw === vw) return computeLayout._result;
-  // Invalidate four-corner renderer cache on resize
-  if (typeof fourCornerRenderer !== 'undefined') fourCornerRenderer.invalidateCache();
-
   const numColors = typeof CONFIG !== 'undefined' ? CONFIG.colors.length : 5;
 
   // --- Section height ratios (multiples of cardH) ---
   const peekR       = 1 / (UI_MATH.PHI * UI_MATH.PHI);                    // n=2: 0.382
   const infoRowR    = 1 / (UI_MATH.PHI * UI_MATH.PHI * UI_MATH.PHI);          // n=3: 0.236
   const maxN        = MAX_CARDS_PER_COLOR;
-  const playContentR = 1 + (maxN - 1) * UI_MATH.STACK_K / Math.pow(maxN, UI_MATH.STACK_EXP);
+  const stockPlayContentR = 1 + (maxN - 1) * UI_MATH.STACK_K / Math.pow(maxN, UI_MATH.STACK_EXP);
+  // LAB PATCH (fit pass 2026-11-28) — the lab keeps every card's corner number
+  // readable in a long pile (lab.js _labPileFit), so the play rows must grow
+  // with the longest pile on the table. LAB.playContentR returns the content
+  // height (in cardH) the rows need; with LAB absent this is the stock value.
+  // The colour count and that height join the cache key (stock keyed on the
+  // viewport only, so a six-colour deal kept the five-colour solve).
+  const playContentR = (typeof LAB !== 'undefined' && LAB.playContentR) ? LAB.playContentR(stockPlayContentR) : stockPlayContentR;
+
+  // Skip if nothing that affects the solve changed
+  if (computeLayout._vh === vh && computeLayout._vw === vw &&
+      computeLayout._nc === numColors && computeLayout._pc === playContentR) return computeLayout._result;
+  // Invalidate four-corner renderer cache on resize
+  if (typeof fourCornerRenderer !== 'undefined') fourCornerRenderer.invalidateCache();
   const playScoreR = 1 / Math.pow(UI_MATH.PHI, 4);                // n=4: textSm line-height, in normal flow
   const playRowR   = playContentR + playScoreR;
 
@@ -257,6 +265,8 @@ function computeLayout() {
   };
   computeLayout._vh = vh;
   computeLayout._vw = vw;
+  computeLayout._nc = numColors;
+  computeLayout._pc = playContentR;
   computeLayout._result = result;
   return result;
 }

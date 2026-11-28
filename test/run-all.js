@@ -32,6 +32,7 @@ const FAST = [
 const SLOW = [
   ['realist_check.js',   'reachable potential + The Patient, 400 paired games'],
   ['duel_check.js',      'the duel harness + The Broker, 120 games a matchup'],
+  ['fit-ui.mjs',         'fit: every pile card readable in a crowded round, 5 sizes (WebKit)'],
   ['../tools/pwa-check.mjs', 'home-screen install: offline play, new builds picked up (WebKit)'],
 ];
 
