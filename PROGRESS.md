@@ -12,6 +12,9 @@ STRATEGY.md surveys.
 
 Live at <https://timothyhadfield.github.io/venture-lab/>.
 
+- **2026-12-30: profile kit 2.4.2:** the phone's Back closes My stats and Rules
+  instead of leaving the site (`Profile.backStep` in `playOpenRules`). Games
+  between friends aren't wired here, so that part of the kit stays off.
 - **2026-10-16 sweep:** fixed New game during the opponent's turn (its stale
   timers played into the new game, on index.html and simple.html), the builder's
   `opphand` always reading 0, and builder messages eating `<…>` in names. Added

@@ -510,7 +510,8 @@ const PLAY_RULES = [
 
 function playOpenRules(open){
   if (typeof COACH === 'undefined') return;
-  COACH.rules({ title: 'How to play', sections: PLAY_RULES, open: open || 'goal' });
+  // onClose + backStep (profile kit): the phone's Back closes the rules
+  COACH.rules({ title: 'How to play', sections: PLAY_RULES, open: open || 'goal', onClose: typeof Profile !== 'undefined' && Profile.backStep(() => COACH.closeRules()) });
 }
 
 /* ------------------------------------------------------------- guided first game */
