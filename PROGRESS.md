@@ -34,7 +34,8 @@ Live at <https://timothyhadfield.github.io/venture-lab/>.
   `ratings.js`, measured by `test/rate_levels.js` over 18,000 games), the
   computer's move said on the flash line. **Home-screen install + offline**
   (`_pwa` 1.1.0: `sw.js`, `js/pwa.js`, manifest, icons; fonts now served from
-  `fonts/` so offline looks the same). **Dark wooden table** (`_table`, palette
+  `fonts/` so offline looks the same; 2026-12-30 kit 1.5.0: no false "New version"
+  when GitHub's servers date one deploy differently). **Dark wooden table** (`_table`, palette
   kept). Commits c38accc, 928fbf7, 743c737, abb0869.
   ~~Online NOT built~~ (built 2026-10-27, below).
   NOT verified: real iPhone (hand fit, home-screen app), guided tour past step 1
