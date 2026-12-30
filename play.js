@@ -678,6 +678,15 @@ function _playInit(){
     if (LAB.mode === 'lab'){ PLAY.active = false; playClearSave(); setVentureCount(5); _playHideResult(); _playPaintMatch(); newLabGame(); }
     else playOpenNewGame();
   };
+  // The name at the top left goes to the games menu. A study-board or guided game isn't saved, so ask first.
+  const title = document.querySelector('#lab-bar .lab-title');
+  title.onclick = (e) => {
+    const g = gameState, begun = g && g.status !== 'finished'
+      && [g.discards, g.playPiles.player1, g.playPiles.player2].some(x => Object.values(x).some(p => p.length));
+    if (!begun || _playOnline() || (PLAY.active && !PLAY.tutorial)) return;
+    e.preventDefault();
+    labConfirm('Leave this game?').then(ok => { if (ok) location.href = title.href; });
+  };
   document.getElementById('play-lab').onclick = () => {
     SFX.select();
     labSetMode(LAB.mode === 'lab' ? 'play' : 'lab');
