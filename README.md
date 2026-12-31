@@ -1,14 +1,13 @@
-# Venture Lab
+# Lost Cities
 
-A study board and strategy lab for the card game Venture (a re-skin of the classic
-two-player game *Lost Cities*). Every hidden card is face-up, so you can see what
+A study board and strategy lab for the classic two-player card game Lost Cities. Every hidden card is face-up, so you can see what
 the right move really was, pit computer players against each other, and measure
 which strategies actually win.
 
 **[▶ Open the live app](https://timothyhadfield.github.io/venture-lab/)** · best on a laptop
 
 <p align="center">
-  <img src="docs/screenshots/board.png" alt="The Venture Lab board mid-game: opponent's hand face-up, the whole draw pile laid out as colour columns on the right, and an info panel of projected turns and reachable points on the left" width="100%">
+  <img src="docs/screenshots/board.png" alt="The Lost Cities board mid-game: opponent's hand face-up, the whole draw pile laid out as colour columns on the right, and an info panel of projected turns and reachable points on the left" width="100%">
 </p>
 <p align="center">
   <img src="docs/screenshots/tournament.png" alt="Tournament results: seven computer players ranked by margin per game, with a head-to-head grid of every pairing" width="100%">
@@ -30,7 +29,7 @@ Plain HTML, CSS and JavaScript (no build step, no accounts), Node test scripts, 
 
 ## For developers
 
-A **perfect-information Venture board** for studying positions: the real game's
+A **perfect-information Lost Cities board** for studying positions: the real game's
 board, with the whole draw pile laid out as colour columns, the opponent's hand
 face-up, and a per-colour **potential** readout under every pile.
 
@@ -572,7 +571,7 @@ which is what the intervals say they should.
 
 ⚠️ **A margin is always relative to the field.** Add a weak computer and
 everyone's average rises. The standings are a statement about *these seven*, not
-about Venture; the head-to-head grid is the part that does not move.
+about Lost Cities; the head-to-head grid is the part that does not move.
 
 ## Build a computer
 
@@ -661,7 +660,7 @@ for card in hand:
 | `PROGRESS.md` | handoff: state of play, working rules, what to pick up next |
 | `test/` | headless checks and measurement scripts — `node test/run-all.js` |
 | `vendor/styles.css`, `vendor/src/*.js` | the live Venture client's presentation stack, unchanged apart from two lines |
-| `simple.html` | the earlier standalone Venture Lab (self-contained, own renderer) |
+| `simple.html` | the earlier standalone lab (self-contained, own renderer) |
 
 `lab.js` supplies what the vendored stack used to get from Firebase,
 multiplayer, auth, stats and the AI worker — none of which is vendored. The
@@ -681,7 +680,9 @@ All marked `LAB PATCH`, all no-ops when `LAB` is undefined:
   which also floors `UI_MATH.stackOffset` so every pile card's corner number
   shows), and the colour count + that height join the layout cache key
 
-Re-vendoring from the live site means re-applying these three.
+Re-vendoring from the live site means re-applying these three, plus the site's
+name (Lost Cities, also marked `LAB PATCH`) in the tab titles in `rendering.js`
+and the turn notification in `constants.js`.
 
 One thing is deliberately **absent** rather than patched: the game's idle
 reminder — the "Your turn / tap anywhere" scrim after 30 seconds. `rendering.js`

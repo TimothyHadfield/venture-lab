@@ -1,7 +1,7 @@
 {
-  "name": "Venture Lab",
-  "short_name": "Venture Lab",
-  "description": "A perfect-information study board and strategy lab for the card game Venture (Lost Cities): every card face-up, computer players, duels and tournaments.",
+  "name": "Lost Cities",
+  "short_name": "Lost Cities",
+  "description": "A perfect-information study board and strategy lab for the card game Lost Cities: every card face-up, computer players, duels and tournaments.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

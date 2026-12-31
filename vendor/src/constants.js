@@ -76,7 +76,8 @@ function requestNotificationPermission(){
 }
 function notifyTurn(){
   if('Notification' in window && Notification.permission==='granted'){
-    try{new Notification('Venture',{body:"It's your turn!",icon:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="%23d4a843"/><text x="16" y="22" text-anchor="middle" font-size="18">%E2%9C%A6</text></svg>'});}catch(e){}
+    // LAB PATCH: the site's name
+    try{new Notification('Lost Cities',{body:"It's your turn!",icon:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="%23d4a843"/><text x="16" y="22" text-anchor="middle" font-size="18">%E2%9C%A6</text></svg>'});}catch(e){}
   }
 }
 

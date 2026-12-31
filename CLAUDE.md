@@ -1,7 +1,10 @@
-# Venture Lab — notes for Claude
+# Lost Cities — notes for Claude
 
-A perfect-information study board and strategy lab for Venture, a re-skin of the
-two-player card game Lost Cities. Tim uses it to study positions, play against
+(Called Venture Lab until 2026-12-30. The repo, address, storage keys and code names
+keep `venture`; everything a visitor reads says Lost Cities.)
+
+A perfect-information study board and strategy lab for the two-player card game Lost
+Cities, built on the client of Venture, an online re-skin of it. Tim uses it to study positions, play against
 computer strategies and measure which ones win. Single user, no accounts, no
 backend: everything runs in the browser, and the only stored data is the
 builder's saved computers in `localStorage` (key `venture-lab-computers`).
@@ -52,6 +55,7 @@ the manual trigger is required. The workflow rewrites `?v=DEV` to the commit sha
 
 ## Traps
 - Only three vendor edits, all marked `LAB PATCH` (`rendering.js`, two in `layout.js`),
+  plus the site's name in the tab titles (`rendering.js`) and notification (`constants.js`),
   plus the deliberately absent `#idle-overlay`. Hook new behaviour from `lab.js`
   (`CONFIG.cardSortComparator`, wrapping `renderGame`, the `rendered` event)
   instead of editing `vendor/`. Re-vendoring means re-applying the patches.

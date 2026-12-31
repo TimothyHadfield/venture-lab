@@ -1081,7 +1081,7 @@ function tourneyRender(){
     + '</p>'
     + '<p class="note">⚠️ A margin is only ever <b>relative to the field</b>. Add a weak computer and '
     + 'everyone\'s average rises; the ranking is a statement about these ' + rows.length
-    + ' computers and not about Venture. The head-to-head grid is the part that does not move.</p>'
+    + ' computers and not about Lost Cities. The head-to-head grid is the part that does not move.</p>'
     + (fxs.some(f => f.hung)
         ? '<p class="note">' + fxs.reduce((s, f) => s + f.hung, 0) + ' game(s) hit the ply cap — '
           + 'both sides fed off the discard piles and the deck never emptied.</p>'

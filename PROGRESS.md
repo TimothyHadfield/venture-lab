@@ -1,4 +1,4 @@
-# Venture Lab — PROGRESS (handoff)
+# Lost Cities (was Venture Lab) — PROGRESS (handoff)
 
 > **You were just told to catch up. Read this file, then [README.md](README.md)
 > (what everything is and how it works) and [STRATEGY.md](STRATEGY.md) (what the
@@ -12,6 +12,9 @@ STRATEGY.md surveys.
 
 Live at <https://timothyhadfield.github.io/venture-lab/>.
 
+- **2026-12-30: renamed Venture Lab → Lost Cities** (Tim: "Also, could you rename
+  venture to lost cities?"). Visible name only: the address, repo, storage keys and
+  code names keep `venture`, and a row of cards is still called a "venture" in the texts.
 - **2026-12-30: profile kit 2.4.2:** the phone's Back closes My stats and Rules
   instead of leaving the site (`Profile.backStep` in `playOpenRules`). Games
   between friends aren't wired here, so that part of the kit stays off.

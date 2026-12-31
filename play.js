@@ -499,7 +499,7 @@ const PLAY_RULES = [
   + 'Same rules and scoring; rounds run longer and there is one more venture to choose from.</p>'
   + '<p class="tip">Against the computer only, not in online rooms. Statistics in the lab always use five colours.</p>' },
   { id: 'videos', title: 'Videos', short: 'Videos', html:
-    '<p>Lost Cities on YouTube (Venture plays the same):</p><ul>'
+    '<p>Lost Cities on YouTube:</p><ul>'
   + PLAY_VIDEOS.map(v => '<li><a href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noopener">' + v.title + '</a> · ' + v.by + '</li>').join('')
   + '</ul>' },
   { id: 'lab', title: 'Lab tools', short: 'Lab', html:

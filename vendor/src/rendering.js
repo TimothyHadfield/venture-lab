@@ -275,7 +275,7 @@ function renderUIState(isMyTurn, inPlayPhase, inDrawPhase) {
     if(gs) gs.classList.remove('your-turn-glow');
     const os=document.getElementById('opp-status');
     if(os) os.innerHTML='';
-    document.title='Venture';
+    document.title='Lost Cities';   // LAB PATCH: the site's name
     renderNameTags();   // still show the recorded game's names on the board
     return;
   }
@@ -346,8 +346,8 @@ function renderUIState(isMyTurn, inPlayPhase, inDrawPhase) {
   // Screen edge glow
   if(gameScreenEl) gameScreenEl.classList.toggle('your-turn-glow',isMyTurn);
 
-  // Title
-  document.title=isMyTurn?'\uD83D\uDFE1 Your Turn \u2014 Venture':'Venture';
+  // Title (LAB PATCH: the site's name; upstream says Venture)
+  document.title=isMyTurn?'\uD83D\uDFE1 Your Turn \u2014 Lost Cities':'Lost Cities';
   if(isMyTurn && !wasMyTurn && !isAIGame && document.hidden) notifyTurn();
 
   renderNameTags();
