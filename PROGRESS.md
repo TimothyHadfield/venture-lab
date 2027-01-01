@@ -12,6 +12,11 @@ STRATEGY.md surveys.
 
 Live at <https://timothyhadfield.github.io/venture-lab/>.
 
+- **2027-01-01: the current shared kits:** online e980ca45 (was two months old),
+  profile 2.5.2, fx 1.0.4. Rooms have 2-digit codes; the join box takes any code.
+  Closing the Online sheet (Cancel, outside, Escape, the phone's Back) calls off a
+  join that is still waiting (`_netCallOff` in `js/lc-net.js`), and leaving it says
+  nothing. "Find players" stays off.
 - **2026-12-30: renamed Venture Lab → Lost Cities** (Tim: "Also, could you rename
   venture to lost cities?"). Visible name only: the address, repo, storage keys and
   code names keep `venture`, and a row of cards is still called a "venture" in the texts.
@@ -53,7 +58,7 @@ Live at <https://timothyhadfield.github.io/venture-lab/>.
   games for now and we can disable it later if it becomes too much". Earlier rule
   still holds: nothing beyond the existing Firebase (`th-board-games`, shared
   `_online` kit) and nothing that takes a big share of the free plan — ask first.
-  New game → **Online** → Make a room (5-letter code) / Join. One round, 2 phones,
+  New game → **Online** → Make a room (2-digit code) / Join. One round, 2 phones,
   an empty seat becomes a computer at Start. Files: `js/online.js` (kit v2 copy,
   byte-identical, `-text` in .gitattributes — never edit it here),
   `js/lc-online.js` (rules for the kit: hands in private docs, room holds piles,

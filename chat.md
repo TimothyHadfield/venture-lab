@@ -21,3 +21,7 @@
 - **Built:** `_labPileFit` in lab.js (pile strip ≥ corner number, pile cards no up/down jitter, rows grow with the longest pile) + third `LAB PATCH` in layout.js (row height hook, cache keyed on colours too); `test/fit-ui.mjs` in `--slow`.
 - **Verified:** fit-ui failed on old code (34-45 covered numbers per size), passes now (0 covered, 5 sizes WebKit, early card size unchanged); `run-all --slow` green; a full round played headless with 0 console errors; screenshots before/after.
 - **Open (Tim):** sideways phone stays tiny (height-bound vendor layout); Lab potential label under a long opponent pile overlaps the discard row (pre-existing).
+
+## 2027-01-01 — shared kits (builder rollout-C)
+- **Built:** online e980ca45, profile 2.5.2, fx 1.0.4; 2-digit codes in the join box; closing the Online sheet calls off a join.
+- **Verified:** `node test/run-all.js` green; two pages on the Firebase emulators with the rollout's `kit-browser-check.mjs`; the changed behaviours seen failing on the old build.

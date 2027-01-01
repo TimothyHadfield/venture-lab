@@ -2,7 +2,7 @@
 /* ============================================================================
    lc-net.js — play a friend online (2026-10-27).
 
-   New game → Online: make a room (a 5-letter code) or join one. Each player is
+   New game → Online: make a room (a 2-digit code) or join one. Each player is
    on their own phone. Uses the shared kit js/online.js (byte-identical copy of
    Board and Card Games/_online/online.js, Firestore project th-board-games) with
    the rules in js/lc-online.js. The kit and the Firebase SDK load only when
@@ -24,6 +24,8 @@ const NET = {
   on: false,          // an online game is on the board
   room: null, loading: null, snap: null,
   busy: false, msg: '',
+  joining: false, tries: 0,   // a join without an answer yet; counts the taps, so a called-off one stays quiet
+  backDone: null,
   seen: -1,           // pub.move last drawn
   opp: [], deck: [],  // the face-down filling: card ids, deck top = last
   over: false,
@@ -53,6 +55,7 @@ function _netLoad(){
 function playOnlineOpen(){
   NET.msg = '';
   _playOpenSheet('online', '', _netClick);
+  NET.backDone = typeof Profile !== 'undefined' && Profile.backStep ? Profile.backStep(() => _playCloseSheet()) : null;
   _netPaint();
 }
 function _netSheet(){
@@ -89,27 +92,44 @@ function _netPaint(){
   }
   box.innerHTML = html;
 }
+/* Leaves a join that has no answer yet: Cancel, a tap outside the sheet, Escape, the phone's Back. */
+function _netCallOff(){
+  const s = NET.snap;
+  if (!NET.joining || NET.on || (s && (s.status === 'lobby' || s.pub))) return;
+  NET.tries++; NET.busy = NET.joining = false; NET.snap = null;
+  if (NET.room) NET.room.leave();
+}
 function _netClick(act, b, wrap){
   if (act === 'cancel') _playCloseSheet();
   else if (act === 'create' || act === 'join') _netGo(act, wrap);
   else if (act === 'start'){ if (NET.room) NET.room.start().then(r => { if (!r.ok) _labFlash(r.message); }); }
-  else if (act === 'leave'){ _netLeave(); _playCloseSheet(); }
+  else if (act === 'leave'){ if (!NET.joining) _netLeave(); _playCloseSheet(); }
 }
+/* Closing the Online sheet, whichever way. It has one Back step (profile kit), like the rules. */
+const _netCloseLocal = _playCloseSheet;
+_playCloseSheet = function(){
+  const mine = !!_netSheet(), done = NET.backDone;
+  if (mine) _netCallOff();
+  _netCloseLocal();
+  if (mine && done){ NET.backDone = null; done(); }
+};
 async function _netGo(kind, wrap){
   if (NET.busy) return;
   const name = ((wrap.querySelector('#net-name') || {}).value || '').trim().slice(0, 20) || 'Player';
   try { localStorage.setItem(NET_NAME_KEY, name); } catch (e){}
   const code = ((wrap.querySelector('#net-code') || {}).value || '').trim().toUpperCase();
-  if (kind === 'join' && code.length !== 5){ NET.msg = 'Room codes have 5 letters.'; _netPaint(); return; }
-  NET.busy = true; NET.msg = ''; _netPaint();
+  const mine = ++NET.tries;
+  NET.busy = true; NET.joining = kind === 'join'; NET.msg = ''; _netPaint();
   let r;
   try {
     const room = await _netLoad();
+    if (mine !== NET.tries) return;   // called off while the kit was loading
     r = kind === 'create' ? await room.createRoom({ name, seats: ['human', 'empty'], options: {} })
                           : await room.joinRoom(code, name);
   } catch (e){ r = { ok: false, message: 'Online play couldn’t load. Check your internet and try again.' }; }
-  NET.busy = false;
-  if (!r.ok) NET.msg = r.message || 'That didn’t work. Try again.';
+  if (mine !== NET.tries) return;     // called off: _netCallOff has freed the form
+  NET.busy = NET.joining = false;
+  if (!r.ok && !r.left) NET.msg = r.message || 'That didn’t work. Try again.';
   _netPaint();
 }
 function _netLeave(){
